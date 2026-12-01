@@ -1,10 +1,14 @@
+<p align="center"><img src="icon.png" width="96" alt="CloudShots icon"></p>
+
 # CloudShots for Claude
 
-Lets Claude work with the screenshot library of [CloudShots](https://cloudshots.app) on your Mac. Claude can search by text and tags, read a screenshot's recognized text and see the image, rename, tag and mark screenshots, move them to Trash and back, pin one to the screen, and capture a new screenshot into the library.
+The Claude plugin for [CloudShots](https://cloudshots.app), a screenshot manager for Mac, iPhone and iPad. CloudShots captures screenshots, makes the text inside them searchable and syncs the library through your own iCloud.
+
+This plugin connects Claude to your CloudShots library on your Mac. Claude can search by text and tags, read a screenshot's recognized text and see the image, rename, tag and mark screenshots, move them to Trash and back, pin one to the screen, and capture a new screenshot into the library.
 
 ## Requirements
 
-- CloudShots for Mac, signed in with an active Pro subscription.
+- CloudShots for Mac ([download](https://cloudshots.app/get?c=github-readme)) with an active Pro subscription.
 - In CloudShots for Mac, Settings > AI & integrations: turn on "Allow AI agents to use your library".
 - Node.js installed on the Mac (the plugin runs one small script with `node`).
 

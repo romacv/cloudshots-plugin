@@ -1,6 +1,6 @@
 {
   "name": "cloudshots",
-  "description": "CloudShots plugin for Claude.",
+  "description": "Claude plugin for CloudShots, the screenshot manager for Mac, iPhone and iPad.",
   "owner": {
     "name": "CloudShots",
     "url": "https://cloudshots.app"
