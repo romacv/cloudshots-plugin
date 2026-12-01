@@ -14,7 +14,7 @@ const readline = require('node:readline');
 const PORT = 47819;
 const HOSTS = ['cloudshots.local', '127.0.0.1'];
 const TIMEOUT_MS = 120000; // take_screenshot can wait on the user
-const ACCESS_KEY = (process.env.CLOUDSHOTS_ACCESS_KEY || '').trim();
+const ACCESS_KEY = (process.env.CLAUDE_PLUGIN_OPTION_ACCESS_KEY || process.env.CLOUDSHOTS_ACCESS_KEY || '').trim();
 
 const NOT_RUNNING =
   "CloudShots is not running, or 'Allow AI agents to use your library' is off, or Pro is not active " +

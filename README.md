@@ -1,4 +1,4 @@
-<p align="center"><img src="icon.png" width="96" alt="CloudShots icon"></p>
+<p align="center"><img src=".claude-plugin/icon.png" width="96" alt="CloudShots icon"></p>
 
 # CloudShots for Claude
 

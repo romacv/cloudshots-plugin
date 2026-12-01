@@ -1,10 +1,9 @@
 {
   "mcpServers": {
     "cloudshots": {
-      "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/server.js"],
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/start.sh",
       "env": {
-        "CLOUDSHOTS_ACCESS_KEY": "${user_config.access_key}"
+        "CLAUDE_PLUGIN_OPTION_ACCESS_KEY": "${user_config.access_key}"
       }
     }
   }

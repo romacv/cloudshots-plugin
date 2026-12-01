@@ -11,7 +11,7 @@
   "homepage": "https://cloudshots.app",
   "repository": "https://github.com/romacv/cloudshots-plugin",
   "keywords": ["screenshots", "screenshot-library", "ocr", "tags", "macos", "cloudshots"],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://cloudshots.app/connect-ai-agents-mac",
   "supportUrl": "https://cloudshots.app/support",
   "privacyPolicyUrl": "https://cloudshots.app/privacy",
