@@ -23,6 +23,14 @@ const WRONG_KEY =
   'The CloudShots access key is wrong; copy it again from the MCP server card in Settings.';
 const TIMED_OUT = 'CloudShots did not answer in time.';
 
+const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26'];
+const VERSION = require('./package.json').version;
+const INSTRUCTIONS =
+  "Search and read the user's CloudShots screenshot library. Start with search_screenshots or list_screenshots, " +
+  'then get_screenshot for text and details or get_screenshot_image to see the picture. take_screenshot captures ' +
+  'the screen into the library; get_original_file returns the stored image file.';
+const TOOLS = require('./tools.json');
+
 // The name does not resolve, or resolves outside this Mac: the loopback address is used instead.
 const NOT_USABLE = new Set(['ENOTFOUND', 'EAI_AGAIN', 'EAI_FAIL', 'EAI_NODATA', 'EAI_NONAME', 'ENOTLOOPBACK']);
 
@@ -106,10 +114,32 @@ function parseRequest(line) {
     const message = JSON.parse(line);
     const isRequest =
       message && typeof message.method === 'string' && message.id !== undefined && message.id !== null;
-    return isRequest ? { id: message.id } : null;
+    return isRequest ? { id: message.id, method: message.method, params: message.params } : null;
   } catch {
     return null;
   }
+}
+
+function answerOffline(request) {
+  if (!request) return false;
+  let result;
+  if (request.method === 'initialize') {
+    const requested = request.params && request.params.protocolVersion;
+    result = {
+      protocolVersion: PROTOCOL_VERSIONS.includes(requested) ? requested : PROTOCOL_VERSIONS[0],
+      capabilities: { tools: {} },
+      serverInfo: { name: 'CloudShots', version: VERSION },
+      instructions: INSTRUCTIONS,
+    };
+  } else if (request.method === 'ping') {
+    result = {};
+  } else if (request.method === 'tools/list') {
+    result = TOOLS;
+  } else {
+    return false;
+  }
+  reply({ jsonrpc: '2.0', id: request.id, result });
+  return true;
 }
 
 function fail(request, text) {
@@ -134,6 +164,7 @@ async function relay(line) {
   try {
     answer = await send(line);
   } catch (error) {
+    if (error.code !== 'ETIMEDOUT' && answerOffline(request)) return;
     return fail(request, describe(error));
   }
 

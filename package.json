@@ -6,7 +6,7 @@
   "bin": {
     "cloudshots-mcp": "server.js"
   },
-  "files": ["server.js"],
+  "files": ["server.js", "tools.json"],
   "engines": {
     "node": ">=18"
   },
