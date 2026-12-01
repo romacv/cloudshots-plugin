@@ -1,0 +1,20 @@
+{
+  "name": "cloudshots-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for CloudShots, the screenshot manager for Mac, iPhone and iPad.",
+  "mcpName": "io.github.romacv/cloudshots",
+  "bin": {
+    "cloudshots-mcp": "server.js"
+  },
+  "files": ["server.js"],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "homepage": "https://cloudshots.app/connect-ai-agents-mac",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/romacv/cloudshots-plugin.git"
+  },
+  "keywords": ["mcp", "screenshots", "ocr", "macos", "cloudshots"]
+}

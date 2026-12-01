@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.romacv/cloudshots",
+  "title": "CloudShots",
+  "description": "Search, read, tag, rename, pin and capture screenshots in your CloudShots library on your Mac.",
+  "websiteUrl": "https://cloudshots.app/connect-ai-agents-mac",
+  "repository": {
+    "url": "https://github.com/romacv/cloudshots-plugin",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "cloudshots-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CLOUDSHOTS_ACCESS_KEY",
+          "description": "In CloudShots for Mac, open Settings > AI & integrations and choose Copy Access Key.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
