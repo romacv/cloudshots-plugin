@@ -6,6 +6,8 @@ The Claude plugin for [CloudShots](https://cloudshots.app), a screenshot manager
 
 This plugin connects Claude to your CloudShots library on your Mac. Claude can search by text and tags, read a screenshot's recognized text and see the image, rename, tag and mark screenshots, move them to Trash and back, pin one to the screen, and capture a new screenshot into the library.
 
+![CloudShots on a Mac: the history panel searches "budget" and the open screenshot shows its recognized text and tags](screenshot.png)
+
 ## Requirements
 
 - CloudShots for Mac ([download](https://cloudshots.app/get?c=github-readme)) with an active Pro subscription.
