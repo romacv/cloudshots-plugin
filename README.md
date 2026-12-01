@@ -27,6 +27,24 @@ Claude asks for the access key when you enable the plugin.
 
 Open CloudShots for Mac > Settings > AI & integrations. On the MCP server card choose Copy Access Key and paste it when Claude asks. The key is stored in your system's secure credential store. Reset Key on the same card makes a new key and invalidates the old one.
 
+### Other MCP clients
+
+The same server is the npm package [`cloudshots-mcp`](https://www.npmjs.com/package/cloudshots-mcp). Add it to any MCP client that starts stdio servers, with the access key in `CLOUDSHOTS_ACCESS_KEY`:
+
+```json
+{
+  "mcpServers": {
+    "cloudshots": {
+      "command": "npx",
+      "args": ["-y", "cloudshots-mcp"],
+      "env": { "CLOUDSHOTS_ACCESS_KEY": "<your access key>" }
+    }
+  }
+}
+```
+
+Most clients keep this file in plain text, so the key is readable by anything that can read the file.
+
 ## Tools
 
 | Tool | What it does |
