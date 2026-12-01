@@ -1,7 +1,7 @@
 {
   "name": "cloudshots",
   "displayName": "CloudShots",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search, read, tag, rename, pin and capture screenshots in your CloudShots library on this Mac from Claude.",
   "author": {
     "name": "CloudShots",
