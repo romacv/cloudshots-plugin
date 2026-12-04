@@ -19,6 +19,15 @@
   "network": {
     "hosts": ["cloudshots.local", "127.0.0.1"]
   },
+  "mcpServers": {
+    "cloudshots": {
+      "command": "sh",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/start.sh"],
+      "env": {
+        "CLAUDE_PLUGIN_OPTION_ACCESS_KEY": "${user_config.access_key}"
+      }
+    }
+  },
   "userConfig": {
     "access_key": {
       "type": "string",

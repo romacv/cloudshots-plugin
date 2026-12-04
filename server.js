@@ -158,7 +158,10 @@ function describe(error) {
 
 async function relay(line) {
   const request = parseRequest(line);
-  if (!ACCESS_KEY) return fail(request, WRONG_KEY);
+  if (!ACCESS_KEY) {
+    if (!answerOffline(request)) fail(request, WRONG_KEY);
+    return;
+  }
 
   let answer;
   try {
@@ -181,7 +184,7 @@ async function relay(line) {
   }
 }
 
-if (!ACCESS_KEY) log('CLOUDSHOTS_ACCESS_KEY is not set; every request will be answered with a key error.');
+if (!ACCESS_KEY) log('CLOUDSHOTS_ACCESS_KEY is not set; library requests require an access key.');
 
 process.on('uncaughtException', (error) => log(`unexpected error: ${error.code || error.name}`));
 process.stdout.on('error', () => process.exit(0));
